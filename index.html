@@ -1,0 +1,3511 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Saad</title>
+  <link rel="icon" type="image/png" href="img/logo-main.png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- ADD THIS CSS IN <style> TAG, AFTER.hero-social a::before -->
+  <style>
+    /* ── DYNAMIC POPUP MODAL ── */
+    /* Image Wrapper */
+    .proj-img-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    /* Image */
+    .proj-img {
+      width: 100%;
+      display: block;
+      transition: 0.4s ease;
+    }
+
+    .proj-card:hover .proj-img {
+      transform: scale(1.04);
+    }
+
+    /* Glass Ribbon */
+    .wip-ribbon {
+      position: absolute;
+
+      top: 38px;
+      left: -85px;
+
+      width: 300px;
+      height: 34px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      transform: rotate(-45deg);
+
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, .25),
+        inset 0 0 10px rgba(255, 255, 255, .08);
+
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .wip-ribbon span {
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+    }
+
+    /* Mobile */
+    @media (max-width:768px) {
+
+      .wip-ribbon {
+        width: 240px;
+        left: -70px;
+        top: 28px;
+        height: 28px;
+      }
+
+      .wip-ribbon span {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      max-width: 700px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+      transform: scale(0.9);
+      transition: transform.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-overlay.active.modal-content {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all.2s;
+      z-index: 1;
+    }
+
+    .modal-close:hover {
+      background: var(--white);
+      color: var(--bg);
+      border-color: var(--white);
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      filter: brightness(0.8);
+    }
+
+    .modal-body {
+      padding: 28px;
+    }
+
+    .modal-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .modal-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .modal-tech span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg3);
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-desc {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .modal-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: var(--white);
+      color: var(--bg);
+      padding: 10px 20px;
+      letter-spacing: .06em;
+      transition: all.2s;
+    }
+
+    .modal-links a:hover {
+      background: var(--accent2);
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity.6s ease, transform.6s ease;
+    }
+
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── CARD HOVER ENHANCEMENTS ── */
+    .proj-card,
+    .ach-card,
+    .exp-org-header,
+    .skill-group {
+      cursor: pointer;
+      transition: all.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .proj-card:hover,
+    .ach-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      border-color: var(--muted);
+    }
+
+    .exp-org-header:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    [data-theme="light"].exp-org-header:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    /* ── NAV LINK UNDERLINE ── */
+    .nav-links a {
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--white);
+      transition: width.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ── BUTTON RIPPLE ── */
+    .btn-primary,
+    .btn-outline,
+    .nav-cta {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:active::after,
+    .btn-outline:active::after,
+    .nav-cta:active::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.9);
+      animation: ripple.6s ease-out;
+    }
+
+    @keyframes ripple {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+      }
+    }
+
+    /* ── STATS COUNTER ── */
+    .stat-num {
+      transition: transform.2s;
+    }
+
+    .stat:hover.stat-num {
+      transform: scale(1.1);
+    }
+  </style>
+
+  <!-- ADD THIS HTML JUST BEFORE </body> -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <img class="modal-img" id="modalImg" src="" alt="">
+      <div class="modal-body">
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <div class="modal-tech" id="modalTech"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-links" id="modalLinks"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ══════════════════════════════════════
+    // PROJECT DATA FOR POPUPS
+    // ══════════════════════════════════════
+    const projectData = {
+      'Navitron — Industrial AMR': {
+        img: 'img/projects/navitron.png',
+        tech: ['ROS', 'YOLO', 'Jetson Nano', 'RealSense', 'LiDAR'],
+        desc: 'Human-aware navigation system deployed on HCR Lab mobile robot. Built multi-modal perception pipeline combining LiDAR, depth camera, and RGB for robust human detection in dynamic industrial environments. Optimized for edge deployment on Jetson Nano with real-time safety guarantees. This work became the foundation for my IEEE INMIC-2025 publication.',
+        links: [
+          { text: 'GitHub →', url: 'https://github.com/muhammadsaadirfan/Navitron-Indoor-AI-Delivery-Robot' },
+          { text: 'Demo →', url: 'https://drive.google.com/file/d/1jeP0nFda9blfn319oFRasQWTViVGn0TF/view' }
+        ]
+      },
+      'Mobile Manipulator (Approbotics)': {
+        img: 'img/projects/mobile_manipulator.png',
+        tech: ['ROS 2', 'MoveIt2', 'Nav2', 'Gazebo', 'IK'],
+        desc: 'Complete autonomous mobile manipulator system for construction automation. Differential drive base with 6-DOF arm for pick-and-place of wall panels on construction sites. Implemented full sim-to-real pipeline with MoveIt2 for arm planning and Nav2 for base navigation. Client project delivered via Fiverr for Approbotics.',
+        links: [{ text: 'GitHub →', url: 'https://github.com/muhammadsaadirfan' }]
+      },
+      'minibot — Educational Robot': {
+        img: 'img/projects/minibot.png',
+        tech: ['ROS', 'Python', 'Obstacle Avoidance'],
+        desc: 'Low-cost educational platform designed for robotics workshops and university labs. Features obstacle avoidance, basic SLAM, and line following. Complete documentation and ROS packages for student training. Used to teach 50+ students ROS fundamentals.',
+        links: [{ text: 'GitHub →', url: 'https://github.com/muhammadsaadirfan/minibot' }]
+      },
+      'Borunte 2030a Industrial Arm': {
+        img: 'img/projects/borunte_portfolio.png',
+        tech: ['ROS 2', 'MoveIt2', 'Gazebo', 'Trajectory'],
+        desc: 'Full simulation and control framework for Borunte 2030a 6-axis industrial arm. Built accurate URDF from manufacturer specs, implemented motion planning with MoveIt2, and created realistic Gazebo testing environment. Supports trajectory execution, IK, and collision checking.',
+        links: [{ text: 'GitHub →', url: 'https://github.com/muhammadsaadirfan/Boruntee' }]
+      },
+      'Universal Robot 5 Simulation': {
+        img: 'img/projects/ur5_portfolio.png',
+        tech: ['ROS 2', 'MoveIt2', 'SolidWorks', 'Gazebo'],
+        desc: 'ROS2 + MoveIt2 simulation framework for UR5 with CAD-accurate models imported from SolidWorks. Validated motion planning, inverse kinematics, and trajectory execution. Used for research prototyping before real hardware deployment.',
+        links: [{ text: 'GitHub →', url: 'https://github.com/muhammadsaadirfan/UR5-Simulation' }]
+      },
+      'Face-Based Security Lock': {
+        img: 'img/projects/face_detection.png',
+        tech: ['Python', 'OpenCV', 'OOP'],
+        desc: 'AI-powered face detection system with modular OOP architecture for scalability. Real-time face recognition for security applications. Optimized for low-latency performance on embedded systems.',
+        links: [{ text: 'GitHub →', url: 'https://github.com/muhammadsaadirfan/Face-Detection-using-OpenCV-' }]
+      },
+      'Custom Ubuntu OS for Approbotics': {
+        img: 'img/projects/ubuntu_portfolio.png',
+        tech: ['Ubuntu', 'ROS', 'Bash', 'SDKs'],
+        desc: 'Lightweight, plug-and-play Ubuntu 22.04 build for robotics startups, pre-installed with ROS, Gazebo, Python tooling, and hardware drivers in a single bootable installer. Cut client setup time by roughly 70%, delivered as part of the Approbotics engagement on Fiverr.',
+        links: [{ text: 'GitHub →', url: 'https://github.com/muhammadsaadirfan/custom-ubuntu-22.04-with-sdks-installed' }]
+      },
+      'Feedback Based Ambubag Presser': {
+        img: 'img/projects/ventilator_portfolio.png',
+        tech: ['C', 'SolidWorks', 'Embedded Systems', 'Tiva TM4C123GH6PM', 'PCB Design'],
+        desc: 'Low-cost emergency ventilator that automates ambubag compression with closed-loop pressure, flow, and oxygen monitoring. Built around a Tiva TM4C123GH6PM microcontroller with a custom PCB and 3D-modeled mechanical housing for reliable, repeatable compressions.',
+        links: []
+      },
+      'AI For Connect 4 Game': {
+        img: 'img/projects/connect4.png',
+        tech: ['C', 'Minimax', 'Alpha-Beta Pruning'],
+        desc: 'Connect 4 implementation with an AI opponent driven by the Minimax algorithm, accelerated with alpha-beta pruning for fast, efficient move selection. Written in C with an emphasis on performance.',
+        links: [{ text: 'GitHub →', url: 'https://github.com/muhammadsaadirfan/connect4-minimax.git' }]
+      }
+    };
+
+    // ══════════════════════════════════════
+    // MODAL FUNCTIONS
+    // ══════════════════════════════════════
+    function openModal(projectTitle) {
+      const data = projectData[projectTitle];
+      if (!data) return;
+
+      document.getElementById('modalImg').src = data.img;
+      document.getElementById('modalTitle').textContent = projectTitle;
+      document.getElementById('modalTech').innerHTML = data.tech.map(t => `<span>${t}</span>`).join('');
+      document.getElementById('modalDesc').textContent = data.desc;
+      document.getElementById('modalLinks').innerHTML = data.links.map(l => `<a href="${l.url}" target="_blank">${l.text}</a>`).join('');
+
+      document.getElementById('projectModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('projectModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Close on overlay click
+    document.getElementById('projectModal').addEventListener('click', (e) => {
+      if (e.target.id === 'projectModal') closeModal();
+    });
+
+    // Close on ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ══════════════════════════════════════
+    // ADD CLICK LISTENERS TO PROJECT CARDS
+    // ══════════════════════════════════════
+    document.querySelectorAll('.proj-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        // Don't open if clicking a link inside
+        if (e.target.tagName === 'A') return;
+        const title = card.querySelector('.proj-title').textContent.trim();
+        openModal(title);
+      });
+    });
+
+    // ══════════════════════════════════════
+    // SCROLL ANIMATIONS
+    // ══════════════════════════════════════
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    // Add fade-in-up to all cards
+    document.querySelectorAll('.proj-card,.ach-card,.exp-block,.skill-group,.edu-block,.pub-card').forEach(el => {
+      el.classList.add('fade-in-up');
+      observer.observe(el);
+    });
+
+    // ══════════════════════════════════════
+    // STATS COUNTER ANIMATION
+    // ══════════════════════════════════════
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const numEl = entry.target.querySelector('.stat-num');
+          const text = numEl.textContent;
+          const match = text.match(/(\d+)([+×])?/);
+          if (match) {
+            const target = parseInt(match[1]);
+            const suffix = match[2] || '';
+            let current = 0;
+            const increment = target / 30;
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= target) {
+                numEl.textContent = target + suffix;
+                clearInterval(timer);
+              } else {
+                numEl.textContent = Math.floor(current) + suffix;
+              }
+            }, 30);
+            statsObserver.unobserve(entry.target);
+          }
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat').forEach(stat => statsObserver.observe(stat));
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #1a1a1a;
+      --accent: #ffffff;
+      --accent2: hsla(0, 0%, 100%, 0.774);
+      --highlight: #ffffffd2;
+      --white: #f5f5f5;
+      --muted: #ffffffc7;
+      --dim: #ffffff;
+      --border: #706c6cbb;
+      --card-bg: rgba(255, 255, 255, 0.03);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f5f5f5;
+      --bg2: #ebebeb;
+      --bg3: #e0e0e0;
+      --accent: #000000;
+      --accent2: #333333;
+      --highlight: #222222;
+      --white: #111111;
+      --muted: #000000;
+      --dim: #000000;
+      --border: #cccccc;
+      --card-bg: rgba(0, 0, 0, 0.03);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+      transition: background .1s, color .3s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .page-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 5vw, 80px);
+    }
+
+    #theme-toggle {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 9999;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: all .3s;
+    }
+
+    #theme-toggle:hover {
+      background: var(--border);
+      transform: scale(1.1)
+    }
+
+    #robot-cursor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%)
+    }
+
+    #robot-cursor svg {
+      transition: transform 0.2s
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, .9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background .3s, border-color .3s;
+    }
+
+    [data-theme="light"] nav {
+      background: rgba(245, 245, 245, .9)
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px clamp(24px, 5vw, 80px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: .08em
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: .04em;
+      transition: color .2s;
+      cursor: none
+    }
+
+    .nav-links a:hover {
+      color: var(--white)
+    }
+
+    .nav-cta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: transparent;
+      border: 1px solid var(--dim);
+      color: var(--muted);
+      padding: 7px 16px;
+      cursor: none;
+      letter-spacing: .05em;
+      transition: all .2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--white);
+      color: var(--bg);
+      border-color: var(--white)
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 70px;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg);
+    }
+
+    #lidar-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 clamp(24px, 5vw, 80px);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-left {
+      grid-column: 1;
+      grid-row: 1
+    }
+
+    /* CHANGE 2: hero-right now orders: video (center) then photo (right) */
+    .hero-right {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      flex-shrink: 0;
+    }
+
+    .hero-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .15em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-label::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--muted)
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(36px, 4.5vw, 62px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+      color: var(--white);
+    }
+
+    .hero-roles {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      min-height: 20px;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 13px;
+      background: var(--white);
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+      margin-left: 2px;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
+
+    .hero-bio {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 28px;
+    }
+
+    .hero-bio em {
+      color: var(--white);
+      font-style: normal;
+      font-weight: 500
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px
+    }
+
+    .btn-primary {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: var(--white);
+      color: var(--bg);
+      padding: 11px 24px;
+      border: none;
+      cursor: none;
+      letter-spacing: .06em;
+      font-weight: 500;
+      transition: all .2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent2)
+    }
+
+    .btn-outline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: transparent;
+      border: 1px solid var(--dim);
+      color: var(--muted);
+      padding: 11px 24px;
+      cursor: none;
+      letter-spacing: .06em;
+      transition: all .2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      color: var(--white)
+    }
+
+    .hero-social {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap
+    }
+
+    .hero-social a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: .04em;
+      transition: color .2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: none;
+    }
+
+    .hero-social a:hover {
+      color: var(--white)
+    }
+
+    .hero-social a::before {
+      content: '→';
+      font-size: 10px
+    }
+
+    /* Profile photo */
+    .profile-photo {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--bg3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile-photo img.uploaded {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      border-radius: 50%
+    }
+
+    /* CHANGE 2+3: Robot video box — centered with oscillation animation */
+    .robot-video-box {
+      width: 130px;
+      height: 250px;
+      border: 1px dashed var();
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      flex-shrink: 0;
+      border-radius: 4px;
+      transition: border-color .2s, opacity .4s;
+      /* CHANGE 3: oscillation animation */
+      animation: videoOscillate 5s ease-in-out infinite;
+    }
+
+    /* CHANGE 3: keyframes for gentle left-right oscillation */
+    @keyframes videoOscillate {
+      0% {
+        transform: translateX(0px);
+      }
+
+      15% {
+        transform: translateX(10px);
+      }
+
+      65% {
+        transform: translateX(-260px);
+      }
+
+      100% {
+        transform: translateX(0px);
+      }
+    }
+
+    .robot-video-box.overlap {
+      opacity: 0.18;
+    }
+
+    .robot-video-box:hover {
+      border-color: var(--muted)
+    }
+
+    .robot-video-box video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .robot-video-box .rvb-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      color: var(--dim);
+      letter-spacing: .1em;
+      text-align: center;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+
+    .robot-video-box input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px clamp(24px, 5vw, 80px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat {
+      text-align: center;
+      position: relative
+    }
+
+    .stat+.stat::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      height: 60%;
+      width: 1px;
+      background: var(--border)
+    }
+
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -.02em;
+      line-height: 1
+    }
+
+    .stat-num span {
+      color: var(--muted)
+    }
+
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--dim);
+      letter-spacing: .1em;
+      margin-top: 6px
+    }
+
+    /* ── SECTIONS ── */
+    /* All sections after the hero share one uniform background (--bg2) in both themes, instead of alternating */
+    .section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+      background: var(--bg2)
+    }
+
+    .section.alt {
+      background: var(--bg2)
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 5vw, 80px)
+    }
+
+    .sec-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .15em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-eyebrow::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: var(--muted)
+    }
+
+    .sec-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      margin-bottom: 44px;
+      line-height: 1.15;
+      color: var(--white);
+    }
+
+    .sec-title em {
+      color: var(--accent2);
+      font-style: normal
+    }
+
+    /* ── EXPERIENCE TIMELINE ── */
+    .exp-block {
+      display: grid;
+      grid-template-columns: 150px 36px 1fr;
+      margin-bottom: 0
+    }
+
+    .exp-block:last-child .exp-line {
+      display: none
+    }
+
+    .exp-left {
+      padding-right: 14px;
+      padding-top: 6px;
+      text-align: right
+    }
+
+    .exp-period-new {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .06em;
+      line-height: 1.5
+    }
+
+    .exp-location {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: .04em;
+      margin-top: 4px
+    }
+
+    .exp-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 36px
+    }
+
+    .exp-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      background: var(--bg2);
+      flex-shrink: 0;
+      margin-top: 8px;
+      z-index: 1
+    }
+
+    .exp-line {
+      flex: 1;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(128, 128, 128, 0.3), rgba(128, 128, 128, 0.05));
+      min-height: 28px;
+      margin-top: 4px
+    }
+
+    .exp-right {
+      padding-bottom: 36px;
+      min-width: 0
+    }
+
+    .exp-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+
+    .exp-card:hover {
+      border-color: var(--muted)
+    }
+
+    .exp-work-img-wrap {
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .exp-work-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(45%) brightness(.75);
+      transition: filter .3s, transform .4s;
+    }
+
+    .exp-card:hover .exp-work-img {
+      filter: grayscale(15%) brightness(.9);
+      transform: scale(1.02);
+    }
+
+    .exp-work-img-placeholder {
+      width: 100%;
+      height: 260px;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .exp-work-img-placeholder span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--dim);
+      letter-spacing: .1em;
+      text-align: center;
+      line-height: 1.8
+    }
+
+    .exp-work-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 20px 12px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #fff;
+      letter-spacing: .06em;
+    }
+
+    .exp-body-inner {
+      padding: 18px 20px 20px;
+    }
+
+    .exp-org-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding: 12px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      transition: border-color .2s;
+    }
+
+    .exp-org-header:hover {
+      border-color: var(--dim)
+    }
+
+    .exp-org-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 6px;
+      object-fit: contain;
+      background: #fff;
+      padding: 6px;
+      flex-shrink: 0
+    }
+
+    .exp-org-logo-svg {
+      width: 68px;
+      height: 68px;
+      border-radius: 6px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--white);
+      text-align: center;
+      line-height: 1.2;
+      padding: 4px;
+    }
+
+    .exp-org-info {
+      flex: 1;
+      min-width: 0
+    }
+
+    .exp-role-new {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.3
+    }
+
+    .exp-org-name {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px
+    }
+
+    .exp-org-name a {
+      color: var(--accent2)
+    }
+
+    .exp-bullets {
+      list-style: none;
+      margin-bottom: 10px
+    }
+
+    .exp-bullets li {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 4px
+    }
+
+    .exp-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--dim);
+      font-size: 9px;
+      top: 4px
+    }
+
+    .exp-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px
+    }
+
+    .exp-tech span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      background: var(--bg3);
+      padding: 3px 7px;
+      border: 1px solid var(--border)
+    }
+
+    .exp-advisor {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--dim);
+      margin-top: 6px
+    }
+
+    .exp-advisor a {
+      color: var(--accent2)
+    }
+
+    .fiverr-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      background: rgba(128, 128, 128, .08);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      margin-bottom: 8px
+    }
+
+    .fiverr-badge::before {
+      content: '★';
+      font-size: 9px
+    }
+
+    .nav-logo img {
+      height: 40px;
+      /* apne hisaab se adjust karlo */
+      width: auto;
+    }
+
+    /* ── EDUCATION — CHANGE 1: full image, no dept strip ── */
+    .edu-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-bottom: 28px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+
+    .edu-block:hover {
+      border-color: var(--dim)
+    }
+
+    .edu-images {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg3);
+    }
+
+    /* CHANGE 1: Full-height image covering entire left column */
+    .edu-img-main {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.65) saturate(0.5) grayscale(0.4);
+      transition: filter .3s;
+    }
+
+    .edu-block:hover .edu-img-main {
+      filter: brightness(0.8) saturate(0.7)
+    }
+
+    .edu-img-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      padding: 5px;
+      border: 2px solid var(--dim)
+    }
+
+    /* CHANGE 1: edu-img-dept is removed from HTML — this rule kept for safety */
+    .edu-img-dept {
+      display: none;
+    }
+
+    .edu-info {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between
+    }
+
+    .edu-degree {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      line-height: 1.3;
+      color: var(--white)
+    }
+
+    .edu-univ {
+      font-size: 13px;
+      color: var(--accent2);
+      margin-bottom: 3px
+    }
+
+    .edu-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .06em;
+      margin-bottom: 14px
+    }
+
+    .edu-cgpa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      margin-bottom: 14px
+    }
+
+    .edu-cgpa-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white)
+    }
+
+    .edu-cgpa-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: .06em
+    }
+
+    .edu-courses {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px
+    }
+
+    .edu-course {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      background: var(--card-bg);
+      color: var(--muted);
+      padding: 3px 8px;
+      border: 1px solid var(--border)
+    }
+
+    /* ── PUBLICATIONS ── */
+    .pub-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 16px;
+      position: relative;
+      transition: border-color .2s;
+      display: block;
+    }
+
+    .pub-card:hover {
+      border-color: var(--muted)
+    }
+
+    .pub-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--muted);
+      z-index: 1
+    }
+
+
+
+    .pub-card:hover .pub-img {
+      filter: grayscale(15%) brightness(.9);
+    }
+
+    .pub-img-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      background: var(--bg3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pub-img-placeholder span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: .1em;
+      text-align: center;
+      line-height: 1.8
+    }
+
+    .pub-body {
+      padding: 28px 28px 28px 32px;
+    }
+
+    .pub-venue {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .08em;
+      margin-bottom: 10px
+    }
+
+    .pub-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(15px, 1.8vw, 20px);
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: var(--white)
+    }
+
+    .pub-authors {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px
+    }
+
+    .pub-authors b {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .pub-bullets {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .pub-bullets li {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 4px;
+    }
+
+    .pub-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--dim);
+      font-size: 9px;
+      top: 4px;
+    }
+
+    .pub-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--white);
+      letter-spacing: .06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      transition: all .2s;
+    }
+
+    .pub-link:hover {
+      background: var(--white);
+      color: var(--bg);
+      border-color: var(--white)
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px
+    }
+
+    .skill-group {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 20px
+    }
+
+    .skill-group-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: .05em;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .skill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      transition: all .2s;
+      cursor: default
+    }
+
+    .skill-item:hover {
+      background: rgba(128, 128, 128, 0.1);
+      border-color: var(--muted)
+    }
+
+    .skill-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      flex-shrink: 0
+    }
+
+    .skill-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .04em
+    }
+
+    /* ── PROJECTS ── */
+    .proj-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+      margin-top: -20px;
+    }
+
+    .proj-filter-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .06em;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      cursor: none;
+      transition: all .2s;
+    }
+
+    .proj-filter-btn:hover {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .proj-filter-btn.active {
+      background: var(--white);
+      color: var(--bg);
+      border-color: var(--white);
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px
+    }
+
+    .proj-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color .2s, transform .3s, box-shadow .3s;
+      display: flex;
+      flex-direction: column
+    }
+
+    .proj-card.hidden-filter {
+      display: none
+    }
+
+    .proj-card:hover {
+      border-color: var(--muted)
+    }
+
+    .proj-img-wrap {
+      width: 100%;
+      height: 170px;
+      overflow: hidden;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      position: relative
+    }
+
+    .proj-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(60%) brightness(.7);
+      transition: filter .3s
+    }
+
+    .proj-card:hover .proj-img {
+      filter: grayscale(20%) brightness(.85)
+    }
+
+    .proj-img-placeholder {
+      width: 100%;
+      height: 170px;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color .2s;
+      position: relative;
+    }
+
+    .proj-img-placeholder span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: .1em;
+      text-align: center;
+      line-height: 1.6
+    }
+
+    .proj-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column
+    }
+
+    .proj-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px
+    }
+
+    .proj-stack span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      background: var(--bg3);
+      padding: 2px 7px;
+      border: 1px solid var(--border)
+    }
+
+    .proj-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: var(--white)
+    }
+
+    .proj-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1
+    }
+
+    .proj-links {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px
+    }
+
+    .proj-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: .04em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color .2s
+    }
+
+    .proj-links a:hover {
+      color: var(--white)
+    }
+
+    /* ── ACHIEVEMENTS ── */
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px
+    }
+
+    .ach-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color .2s
+    }
+
+    .ach-card:hover {
+      border-color: var(--muted)
+    }
+
+    .ach-img-wrap {
+      width: 100%;
+      height: 170px;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ach-img-wrap img.ach-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(40%) brightness(.7);
+      transition: filter .3s
+    }
+
+    .ach-card:hover .ach-card-img {
+      filter: grayscale(15%) brightness(.85)
+    }
+
+    .ach-img-wrap .ach-logo-overlay {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 5px;
+      border: 2px solid var(--dim);
+      object-fit: contain;
+    }
+
+    .ach-body {
+      padding: 16px
+    }
+
+    .ach-body-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px
+    }
+
+    .ach-org {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--dim);
+      letter-spacing: .08em;
+      margin-bottom: 6px
+    }
+
+    .ach-award {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--white)
+    }
+
+    .ach-position {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .04em
+    }
+
+    .ach-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--dim);
+      margin-top: 5px;
+      letter-spacing: .04em
+    }
+
+    .ach-logo-small {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      padding: 5px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .ach-logo-ph-small {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px dashed var(--dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7px;
+      color: var(--dim);
+      text-align: center;
+      line-height: 1.3;
+      flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .ach-bullets {
+      list-style: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ach-bullets li {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      padding-left: 13px;
+      position: relative;
+      margin-bottom: 5px;
+    }
+
+    .ach-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--dim);
+      font-size: 9px;
+      top: 3px;
+    }
+
+    /* ── CONTACT ── */
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start
+    }
+
+    .contact-tagline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      margin-bottom: 18px;
+      color: var(--white)
+    }
+
+    .contact-tagline em {
+      color: var(--accent2);
+      font-style: normal
+    }
+
+    .contact-sub {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 28px
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px
+    }
+
+    .contact-item-icon {
+      font-size: 14px;
+      width: 24px;
+      flex-shrink: 0
+    }
+
+    .contact-item-text {
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    .contact-item-text a {
+      color: var(--white)
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 12px 16px;
+      width: 100%;
+      outline: none;
+      transition: border-color .2s;
+      resize: none;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: var(--dim)
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--muted)
+    }
+
+    .contact-form textarea {
+      height: 90px
+    }
+
+    .contact-form button {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: var(--white);
+      color: var(--bg);
+      border: none;
+      padding: 13px;
+      cursor: none;
+      letter-spacing: .08em;
+      font-weight: 500;
+      transition: all .2s;
+    }
+
+    .contact-form button:hover {
+      background: var(--accent2)
+    }
+
+    footer {
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      background: var(--bg2)
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 5vw, 80px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: .05em
+    }
+
+    @keyframes lidar-blink {
+
+      0%,
+      100% {
+        opacity: 0.2
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    .lidar-blink {
+      animation: lidar-blink 1.2s ease-in-out infinite
+    }
+
+    @media(max-width:900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        row-gap: 32px;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-label,
+      .hero-actions,
+      .hero-social {
+        justify-content: center;
+      }
+
+      .hero-bio {
+        max-width: 100%;
+      }
+
+      .hero-right {
+        grid-column: 1;
+        grid-row: 2;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Desktop-only slide effect; the fixed -260px offset only makes sense
+         next to the desktop hero layout, so it's switched off below 900px */
+      .robot-video-box {
+        animation: none;
+        transform: none !important;
+      }
+
+      .stats-inner {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 20px
+      }
+
+      .stat+.stat::before {
+        display: none
+      }
+
+      .stat:nth-child(n+3) {
+        border-top: 1px solid var(--border);
+        padding-top: 16px
+      }
+
+      .contact-inner {
+        grid-template-columns: 1fr
+      }
+
+      .edu-block {
+        grid-template-columns: 1fr
+      }
+
+      .edu-images {
+        min-height: 180px
+      }
+
+      .nav-links {
+        display: none
+      }
+
+      footer .footer-inner {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center
+      }
+
+      .exp-block {
+        grid-template-columns: 1fr
+      }
+
+      .exp-left {
+        text-align: left;
+        padding-right: 0;
+        padding-bottom: 4px;
+        border-left: 2px solid var(--dim);
+        padding-left: 10px
+      }
+
+      .exp-center {
+        display: none
+      }
+
+      .exp-right {
+        padding-bottom: 28px;
+        padding-left: 12px;
+        border-left: 2px solid rgba(128, 128, 128, 0.15)
+      }
+
+      .pub-card {
+        grid-template-columns: 1fr;
+      }
+
+      .pub-img-wrap {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        min-height: 180px;
+      }
+    }
+
+    @media(max-width:600px) {
+      .proj-grid {
+        grid-template-columns: 1fr
+      }
+
+      .ach-grid {
+        grid-template-columns: 1fr
+      }
+
+      .hero-right {
+        flex-direction: row;
+        justify-content: center;
+        gap: 14px
+      }
+
+      .profile-photo {
+        width: 150px;
+        height: 150px
+      }
+
+      .robot-video-box {
+        width: 100px;
+        height: 190px
+      }
+
+      .exp-work-img-wrap,
+      .exp-work-img-placeholder {
+        height: 190px;
+      }
+    }
+
+    @media(max-width:400px) {
+      .hero-right {
+        gap: 10px
+      }
+
+      .profile-photo {
+        width: 120px;
+        height: 120px
+      }
+
+      .robot-video-box {
+        width: 82px;
+        height: 155px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="robot-cursor">
+    <svg width="54" height="54" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="16" stroke="#888" stroke-width="1" stroke-dasharray="4 3" opacity="0.6" />
+      <circle cx="18" cy="18" r="9" fill="#111" stroke="#aaa" stroke-width="1.2" />
+      <ellipse cx="18" cy="13" rx="4" ry="2.5" fill="#222" stroke="#888" stroke-width="0.8" />
+      <line x1="18" y1="2" x2="18" y2="9" stroke="#ccc" stroke-width="1.5" stroke-linecap="round" />
+      <rect x="5" y="15" width="5" height="8" rx="2" fill="#111" stroke="#777" stroke-width="1" />
+      <rect x="26" y="15" width="5" height="8" rx="2" fill="#111" stroke="#777" stroke-width="1" />
+      <circle cx="18" cy="18" r="2" fill="#ccc" opacity="0.8" />
+      <circle cx="18" cy="11" r="1.2" fill="#ff6666" opacity="0.9" class="lidar-blink" />
+    </svg>
+  </div>
+
+  <button id="theme-toggle" title="Toggle day/night">🌙</button>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <img src="img/logo copy.png" alt="Muhammad Saad Logo">
+      </div>
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#publications">Research</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Awards</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="assests/Muhammad Saad.pdf" target="_blank"><button class="nav-cta">↗ RESUME</button></a>
+    </div>
+  </nav>
+
+  <section class="hero" id="intro">
+    <canvas id="lidar-canvas"></canvas>
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-label">Robotics Software Developer</div>
+        <h1 class="hero-title">Muhammad<br>Saad</h1>
+        <div class="hero-roles"><span id="role-text"></span><span class="cursor-blink"></span></div>
+        <p class="hero-bio">
+          Hello, I am <strong>Muhammad Saad Irfan</strong>, a self-learned Robotics Software Engineer with a background in
+          <em>Mechatronics and Control Engineering</em>. I developed my expertise in robotics through continuous
+          self-learning. My work focuses on robotics software, autonomous navigation, manipulation, human robot
+          interaction, artificial immune system and AI, where I enjoy to build intelligent and reliable autonomous
+          systems.
+          <!-- <br><br>
+          My research interests lie in <em>robotics</em>, <em>autonomous systems</em>, and <em>reinforcement learning</em>, with the long-term goal of developing robots that can operate safely, efficiently, and intelligently in complex real-world environments. -->
+        </p>
+        <div class="hero-actions">
+          <a href="#publications"><button class="btn-primary">VIEW PUBLICATION</button></a>
+          <a href="#contact"><button class="btn-outline">LET'S COLLABORATE</button></a>
+        </div>
+        <div class="hero-social">
+          <a href="https://www.linkedin.com/in/muhammad-saad-irfan/" target="_blank">
+            <i class="fab fa-linkedin"></i> LinkedIn
+          </a>
+          <a href="https://github.com/muhammadsaadirfan" target="_blank">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+          <a href="https://wa.me/923174100149" target="_blank">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- CHANGE 2: Video first (center), then Photo (right) -->
+      <div class="hero-right">
+        <!-- Video box — center position -->
+        <div class="robot-video-box" id="robotVideoBox">
+          <video src="img/animated.mp4" autoplay loop muted playsinline></video>
+        </div>
+
+        <!-- Profile photo — right position -->
+        <div class="profile-photo" id="profileBox">
+          <img src="img/photo-logo.png" alt="Muhammad Saad" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat">
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">YEARS EXPERIENCE</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">20<span>+</span></div>
+        <div class="stat-label">PROJECTS BUILT</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1<span>+</span></div>
+        <div class="stat-label">IEEE PUBLICATION</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5<span>+</span></div>
+        <div class="stat-label">SCHOLARSHIPS / AWARDS</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section alt" id="experience">
+    <div class="section-inner">
+      <div class="sec-eyebrow">EXPERIENCE</div>
+      <h2 class="sec-title">Research &amp; <em>Industry</em> Background</h2>
+      <div class="exp-timeline">
+
+        <div class="exp-block">
+          <div class="exp-left">
+            <div class="exp-period-new">AUG 2026 - Present </div>
+            <div class="exp-location">📍 Montreal, Canada</div>
+          </div>
+          <div class="exp-center">
+            <div class="exp-dot"></div>
+            <div class="exp-line"></div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-card">
+              <div class="exp-work-img-wrap">
+                <img class="exp-work-img" src="img/concordia.jpeg" alt="Working at Concordia LAIR Lab"
+                  onerror="this.parentElement.outerHTML='<div class=\'exp-work-img-placeholder\'><span>📷 ADD PHOTO OF YOU<br>WORKING AT LAIR LAB</span></div>'">
+                <div class="exp-work-caption">📍 LAIR Lab, Concordia University — Montreal</div>
+              </div>
+              <div class="exp-body-inner">
+                <div class="exp-org-header">
+                  <img class="exp-org-logo" src="img/concorida - logo.jpg" alt="Concordia"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                  <div class="exp-org-logo-svg" style="display:none">CONCOR<br>DIA</div>
+                  <div class="exp-org-info">
+                    <div class="exp-role-new">MITACS Globalink Research Intern</div>
+                    <div class="exp-org-name"><a href="https://www.concordia.ca" target="_blank">Concordia
+                        University</a> ·
+                      Funded by MITACS Canada</div>
+                  </div>
+                  <img class="exp-org-logo" src="img/MjITACS logo.png" alt="MITACS" style="margin-left:auto"
+                    onerror="this.style.display='none'">
+                </div>
+                <div class="exp-advisor">Advisor: <a href="https://scholar.google.com/citations?user=rddmHA4AAAAJ&hl=en" target="_blank">Dr. Christopher Yee Wong</a> — Department
+                  of Mechanical, Industrial and Aerospace Engineering (MIAE), Concordia
+                  University</div>
+                  <ul class="exp-bullets" style="margin-top:8px">
+                    <li>Researching autonomous elevator perception and occupancy estimation using the Stretch 3 mobile manipulator, with a focus on enabling robots to understand and operate within confined elevator environments.</li>
+                  
+                    <li>Investigating human-aware elevator modelling by incorporating human presence, movement, and spatial behaviour into the robot’s understanding of the elevator environment, particularly in crowded scenarios.</li>
+                  
+                    <li>Exploring social Human-Robot Interaction (HRI) in elevators, including how mobile robots can safely navigate, enter, exit, and interact with humans in shared and constrained spaces.</li>
+                  </ul>
+                <div class="exp-tech"><span>Research</span><span>MITACS Globalink</span><span>Montreal</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-left">
+            <div class="exp-period-new">MAR 2026 – JUN 2026</div>
+            <div class="exp-location">📍 Lahore, Pakistan</div>
+          </div>
+          <div class="exp-center">
+            <div class="exp-dot"></div>
+            <div class="exp-line"></div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-card">
+              <!-- <div class="exp-work-img-wrap">
+                <img class="exp-work-img" src="img/experience/lums-work.jpg" alt="Working at LUMS AIS Lab"
+                  onerror="this.parentElement.outerHTML='<div class=\'exp-work-img-placeholder\'><span>📷 ADD PHOTO OF YOU<br>WORKING AT LUMS</span></div>'">
+                <div class="exp-work-caption">📍 LUMS Robotics Lab — Lahore</div>
+              </div> -->
+              <div class="exp-body-inner">
+                <div class="exp-org-header">
+                  <img class="exp-org-logo" src="img/Lums-logo.png" alt="LUMS"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                  <div class="exp-org-logo-svg" style="display:none">LUMS</div>
+                  <div class="exp-org-info">
+                    <div class="exp-role-new">Research Assistant</div>
+                    <div class="exp-org-name"><a href="https://lums.edu.pk" target="_blank">Lahore University of
+                        Management
+                        Sciences (LUMS)</a></div>
+                  </div>
+                </div>
+                <ul class="exp-bullets" style="margin-top:8px">
+                  <li>Conducted research on Artificial Immune Systems (AIS) for mobile robots — modeling biological
+                    immune responses to enable fault-tolerant robots in dynamic environments.</li>
+                  <li>Integrated AIS framework with ROS2 stack; validating robustness through Gazebo simulations and
+                    real-world trials on Jetson-powered mobile robot platform.</li>
+                </ul>
+                <div class="exp-tech"><span>ROS2</span><span>Gazebo</span><span>AIS</span><span>Fault
+                    Tolerance</span><span>Jetson</span><span>Python</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-left">
+            <div class="exp-period-new">AUGUST 2025</div>
+            <div class="exp-location">📍 Lahore, Pakistan</div>
+          </div>
+          <div class="exp-center">
+            <div class="exp-dot"></div>
+            <div class="exp-line"></div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-card">
+              <div class="exp-work-img-wrap">
+                <img class="exp-work-img" src="img/es (1).png" alt="Working at Embedded Systems Lab"
+                  onerror="this.parentElement.outerHTML='<div class=\'exp-work-img-placeholder\'><span>📷 ADD PHOTO OF YOU<br>WORKING AT EMBEDDED SYSTEMS LAB</span></div>'">
+                <div class="exp-work-caption">📍 Embedded Systems Lab — Lahore</div>
+              </div>
+              <div class="exp-body-inner">
+                <div class="exp-org-header">
+                  <img class="exp-org-logo" src="img/ES lab.png" alt="ESL"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                  <div class="exp-org-logo-svg" style="display:none">ESL</div>
+                  <div class="exp-org-info">
+                    <div class="exp-role-new">Robotics Software Intern</div>
+                    <div class="exp-org-name">Embedded Systems Lab</div>
+                  </div>
+                </div>
+                <ul class="exp-bullets" style="margin-top:8px">
+                  <li>Built a low-cost mobile robot with LiDAR and Jetson Nano with optimized path planning for static
+                    and
+                    dynamic environments.</li>
+                  <li>Designed ROS navigation and simulation for efficient student training with detailed documentation.
+                  </li>
+                </ul>
+                <div class="exp-tech"><span>ROS</span><span>LiDAR</span><span>Jetson Nano</span><span>Path
+                    Planning</span><span>Documentation</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-left">
+            <div class="exp-period-new">JUN 2025 – AUG 2025</div>
+            <div class="exp-location">📍 Lahore, Pakistan</div>
+          </div>
+          <div class="exp-center">
+            <div class="exp-dot"></div>
+            <div class="exp-line"></div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-card">
+              <div class="exp-work-img-wrap">
+                <img class="exp-work-img" src="img/hcr_int.png" alt="Working at Human-Centered Robotics Lab"
+                  onerror="this.parentElement.outerHTML='<div class=\'exp-work-img-placeholder\'><span>📷 ADD PHOTO OF YOU<br>WORKING AT HCR LAB</span></div>'">
+                <div class="exp-work-caption">📍 Human-Centered Robotics Lab, NCRA UET — Lahore</div>
+              </div>
+              <div class="exp-body-inner">
+                <div class="exp-org-header">
+                  <img class="exp-org-logo" src="img/hcr logo.jpg" alt="HCRL"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                  <div class="exp-org-logo-svg" style="display:none">HCRL</div>
+                  <div class="exp-org-info">
+                    <div class="exp-role-new">Robotics Research Intern</div>
+                    <div class="exp-org-name">Human-Centered Robotics Lab — <a href="https://ncra.uet.edu.pk"
+                        target="_blank">NCRA, UET Lahore</a></div>
+                  </div>
+                </div>
+                <div class="exp-advisor">Supervisor: <a
+                    href="https://scholar.google.com/citations?user=n7WtXpIAAAAJ&hl=en" target="_blank">Dr. Ali Raza</a>
+                </div>
+                <ul class="exp-bullets" style="margin-top:8px">
+                  <li>Developed a human-aware navigation framework optimized for Edge-AI platforms (Jetson Nano) on a
+                    mobile
+                    robot.</li>
+                  <li>Filtered LiDAR and D435 data, integrating leg-detection and NanoDet models for real-time human
+                    localization.</li>
+                  <li>Developed ROS modules for dynamic costmap updates and smooth motion control via tuned PID
+                    controllers.
+                  </li>
+                  <li>Published findings at IEEE INMIC-2025: Human Awareness for Mobile Robot Navigation on a
+                    Resource-Constrained Jetson Nano.</li>
+                </ul>
+                <div class="exp-tech">
+                  <span>ROS</span><span>C++</span><span>Python</span><span>YOLO</span><span>NanoDet</span><span>Jetson
+                    Nano</span><span>RealSense D435</span><span>LiDAR</span><span>PID</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-left">
+            <div class="exp-period-new">JUN 2024 – JUN 2025</div>
+            <div class="exp-location">📍 Remote / Global</div>
+          </div>
+          <div class="exp-center">
+            <div class="exp-dot"></div>
+            <div class="exp-line"></div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-card">
+              <div class="exp-work-img-wrap">
+                <img class="exp-work-img" src="img/freelance.png" alt="Working on Fiverr robotics projects"
+                  onerror="this.parentElement.outerHTML='<div class=\'exp-work-img-placeholder\'><span>📷 ADD PHOTO OF YOU<br>AT YOUR WORKSTATION / SETUP</span></div>'">
+                <div class="exp-work-caption">📍 Remote Freelance Workstation</div>
+              </div>
+              <div class="exp-body-inner">
+                <div class="exp-org-header">
+                  <img class="exp-org-logo" src="img/fiverr.png" alt="Fiverr" style="background:#1DBF73;padding:6px"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                  <div class="exp-org-logo-svg" style="display:none;background:#1DBF73;color:#fff">fiverr</div>
+                  <div class="exp-org-info">
+                    <div class="exp-role-new">Robotics Software Engineer</div>
+                    <div class="exp-org-name"><a href="https://www.fiverr.com" target="_blank">Fiverr</a> — Freelance
+                      Platform</div>
+                  </div>
+                  <div style="margin-left:auto;text-align:right;flex-shrink:0">
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#aaa">★ 4.9/5.0</div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#888;margin-top:2px">FIVERR'S
+                      CHOICE</div>
+                  </div>
+                </div>
+                <div class="fiverr-badge">10+ Projects Delivered · 4.9★ Rating · Fiverr's Choice Award</div>
+                <ul class="exp-bullets">
+                  <li>Developed ROS2-based software for Approbotics — a mobile manipulator using Nav2 and MoveIt2,
+                    enabling
+                    automated pick-and-place of walls on construction sites.</li>
+                  <li>Re-engineered Ubuntu 22.04 by integrating required SDKs into a single bootable installer (.iso)
+                    with
+                    automated software deployment, reducing setup time by 70%.</li>
+                  <li>Delivered 10+ robotics software projects globally: ROS/ROS2 navigation stacks, SLAM pipelines,
+                    custom
+                    robot simulations in Gazebo, computer vision systems, and embedded firmware.</li>
+                  <li>Worked with international clients across USA, UAE, Germany, and UK on production-grade robotics
+                    systems.</li>
+                </ul>
+                <div class="exp-tech">
+                  <span>ROS2</span><span>Nav2</span><span>MoveIt2</span><span>Gazebo</span><span>Ubuntu</span><span>SLAM</span><span>C++</span><span>Python</span><span>Bash</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION — CHANGE 1: full image, no dept strip -->
+  <section class="section" id="education">
+    <div class="section-inner">
+      <div class="sec-eyebrow">EDUCATION</div>
+      <h2 class="sec-title">Academic <em>Background</em></h2>
+      <div class="edu-block">
+        <div class="edu-images">
+          <!-- CHANGE 1: height: 100% so image fills entire left column; removed edu-img-dept -->
+          <img class="edu-img-main" src="img/uet.jpeg" alt="UET Lahore" onerror="this.style.background='var(--bg3)'">
+          <img class="edu-img-badge" src="img/uet logo.png" alt="UET Logo" onerror="this.style.display='none'">
+        </div>
+        <div class="edu-info">
+          <div>
+            <div class="edu-degree">B.Sc. Mechatronics &amp; Control Engineering</div>
+            <div class="edu-univ">University of Engineering and Technology (UET), Lahore</div>
+            <div class="edu-period">2023 – 2027 (Expected)</div>
+            <div class="edu-cgpa">
+              <div class="edu-cgpa-num">3.77+</div>
+              <div class="edu-cgpa-label">CGPA<br>/ 4.0</div>
+            </div>
+            <div
+              style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:8px;letter-spacing:.08em">
+              KEY COURSES</div>
+            <div class="edu-courses">
+              <span class="edu-course">Robotics</span><span class="edu-course">Control Systems</span><span
+                class="edu-course">Signal Processing</span>
+              <span class="edu-course">Embedded Systems</span><span class="edu-course">Digital Logic</span><span
+                class="edu-course">Linear Algebra</span>
+              <span class="edu-course">Probability &amp; Stats</span><span class="edu-course">Hydraulics</span><span
+                class="edu-course">Instrumentation</span>
+              <span class="edu-course">Autonomous Systems</span>
+            </div>
+          </div>
+          <div style="margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim)">📍 Lahore,
+            Pakistan · MCE Department</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="publications">
+    <div class="section-inner">
+      <div class="sec-eyebrow">RESEARCH</div>
+      <h2 class="sec-title">Peer Reviewed <em>Publications</em></h2>
+      <div class="pub-card">
+        <!-- <div class="pub-img-wrap">
+          <img class="pub-img" src="img/publications/inmic-2025.jpg" alt="IEEE INMIC 2025 Publication"
+            onerror="this.parentElement.outerHTML='<div class=\'pub-img-placeholder\'><span>📷 ADD PHOTO —<br>CONFERENCE / PRESENTATION<br>/ ROBOT SETUP</span></div>'">
+        </div> -->
+        <div class="pub-body">
+          <div class="pub-venue">IEEE XPLORE · INMIC 2025 · Dec 2025</div>
+          <div class="pub-title">Human Awareness for Mobile Robot Navigation on a Resource-Constrained Jetson Nano</div>
+          <div class="pub-authors"><b>M. Saad</b>, M. S. Yasin, A. Raza — 27th IEEE International Multitopic Conference
+          </div>
+          <ul class="pub-bullets">
+            <li>Proposed a human-aware navigation pipeline fusing LiDAR, RealSense D435 depth, and RGB data for
+              real-time
+              human localization on a resource-constrained Jetson Nano.</li>
+            <li>Combined leg-detection with a lightweight NanoDet model to cut inference latency while keeping detection
+              accuracy high enough for safe indoor navigation.</li>
+            <li>Validated the framework on a physical mobile robot, demonstrating dynamic costmap updates and smooth,
+              PID-tuned motion around moving humans.</li>
+            <li>Accepted and presented at the 27th IEEE International Multitopic Conference (INMIC 2025).</li>
+          </ul>
+          <a href="https://ieeexplore.ieee.org/document/11348204" target="_blank" class="pub-link">VIEW ON IEEE XPLORE
+            ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="skills">
+    <div class="section-inner">
+      <div class="sec-eyebrow">CAPABILITIES</div>
+      <h2 class="sec-title">Technical <em>Stack</em></h2>
+
+      <div class="skills-grid">
+
+        <!-- Programming -->
+        <div class="skill-group">
+          <div class="skill-group-title">PROGRAMMING</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-name">Python</span></div>
+            <div class="skill-item"><span class="skill-name">C++</span></div>
+            <div class="skill-item"><span class="skill-name">C</span></div>
+            <div class="skill-item"><span class="skill-name">MATLAB</span></div>
+            <div class="skill-item"><span class="skill-name">CUDA</span></div>
+            <div class="skill-item"><span class="skill-name">Bash</span></div>
+            <div class="skill-item"><span class="skill-name">NumPy</span></div>
+            <div class="skill-item"><span class="skill-name">SciPy</span></div>
+          </div>
+        </div>
+
+        <!-- Robotics Middleware -->
+        <div class="skill-group">
+          <div class="skill-group-title">ROBOTICS MIDDLEWARE</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-name">ROS 1</span></div>
+            <div class="skill-item"><span class="skill-name">ROS 2</span></div>
+            <div class="skill-item"><span class="skill-name">Nav2</span></div>
+            <div class="skill-item"><span class="skill-name">MoveIt2</span></div>
+            <div class="skill-item"><span class="skill-name">TF2</span></div>
+            <div class="skill-item"><span class="skill-name">RViz</span></div>
+            <div class="skill-item"><span class="skill-name">URDF</span></div>
+            <div class="skill-item"><span class="skill-name">Xacro</span></div>
+            <div class="skill-item"><span class="skill-name">Behavior Trees</span></div>
+            <div class="skill-item"><span class="skill-name">rosbag</span></div>
+          </div>
+        </div>
+
+
+        <!-- Simulation & Tools -->
+        <div class="skill-group">
+          <div class="skill-group-title">SIMULATION &amp; TOOLS</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-name">Gazebo</span></div>
+            <div class="skill-item"><span class="skill-name">Isaac Sim</span></div>
+            <div class="skill-item"><span class="skill-name">RViz</span></div>
+            <div class="skill-item"><span class="skill-name">SolidWorks</span></div>
+            <div class="skill-item"><span class="skill-name">Docker</span></div>
+            <div class="skill-item"><span class="skill-name">Git</span></div>
+            <div class="skill-item"><span class="skill-name">GitHub</span></div>
+            <div class="skill-item"><span class="skill-name">Linux</span></div>
+            <div class="skill-item"><span class="skill-name">CMake</span></div>
+            <div class="skill-item"><span class="skill-name">GitHub Actions</span></div>
+          </div>
+        </div>
+
+        <!-- Perception -->
+        <div class="skill-group">
+          <div class="skill-group-title">PERCEPTION &amp; COMPUTER VISION</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-name">OpenCV</span></div>
+            <div class="skill-item"><span class="skill-name">TensorFlow</span></div>
+            <div class="skill-item"><span class="skill-name">PyTorch</span></div>
+            <div class="skill-item"><span class="skill-name">YOLO</span></div>
+            <div class="skill-item"><span class="skill-name">NanoDet</span></div>
+            <div class="skill-item"><span class="skill-name">Sensor Fusion</span></div>
+            <div class="skill-item"><span class="skill-name">Camera Calibration</span></div>
+            <div class="skill-item"><span class="skill-name">Semantic Segmentation</span></div>
+            <!-- <div class="skill-item"><span class="skill-name">Visual Servoing</span></div> -->
+            <div class="skill-item"><span class="skill-name">Vision-Language Models (VLM)</span></div>
+            <!-- <div class="skill-item"><span class="skill-name">Vision-Language-Action (VLA)</span></div> -->
+          </div>
+        </div>
+
+        <!-- Localization -->
+        <div class="skill-group">
+          <div class="skill-group-title">LOCALIZATION &amp; MAPPING</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-name">SLAM</span></div>
+            <div class="skill-item"><span class="skill-name">Visual SLAM</span></div>
+            <div class="skill-item"><span class="skill-name">LiDAR SLAM</span></div>
+            <div class="skill-item"><span class="skill-name">AMCL</span></div>
+            <div class="skill-item"><span class="skill-name">EKF</span></div>
+            <div class="skill-item"><span class="skill-name">UKF</span></div>
+            <div class="skill-item"><span class="skill-name">Particle Filter</span></div>
+            <div class="skill-item"><span class="skill-name">Occupancy Grid Mapping</span></div>
+            <div class="skill-item"><span class="skill-name">Point Cloud Processing</span></div>
+          </div>
+        </div>
+
+        <!-- Planning & Control -->
+        <div class="skill-group">
+          <div class="skill-group-title">MOTION PLANNING &amp; CONTROL</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-name">PID Control</span></div>
+            <div class="skill-item"><span class="skill-name">Model Predictive Control (MPC)</span></div>
+            <div class="skill-item"><span class="skill-name">A*</span></div>
+            <div class="skill-item"><span class="skill-name">Dijkstra</span></div>
+            <div class="skill-item"><span class="skill-name">RRT</span></div>
+            <div class="skill-item"><span class="skill-name">RRT*</span></div>
+            <div class="skill-item"><span class="skill-name">Hybrid A*</span></div>
+            <!-- <div class="skill-item"><span class="skill-name">Pure Pursuit</span></div> -->
+            <!-- <div class="skill-item"><span class="skill-name">Stanley Controller</span></div> -->
+            <div class="skill-item"><span class="skill-name">Coverage Path Planning</span></div>
+          </div>
+        </div>
+
+        <!-- AI -->
+        <!-- <div class="skill-group">
+          <div class="skill-group-title">AI FOR ROBOTICS</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-name">Deep Learning</span></div>
+            <div class="skill-item"><span class="skill-name">Reinforcement Learning</span></div>
+            <div class="skill-item"><span class="skill-name">Imitation Learning</span></div>
+            <div class="skill-item"><span class="skill-name">Foundation Models</span></div>
+            <div class="skill-item"><span class="skill-name">Vision-Language Models</span></div>
+            <div class="skill-item"><span class="skill-name">Vision-Language-Action Models</span></div>
+            <div class="skill-item"><span class="skill-name">Diffusion Policies</span></div>
+          </div>
+        </div> -->
+
+        <!-- Hardware -->
+        <div class="skill-group">
+          <div class="skill-group-title">HARDWARE &amp; SENSORS</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-name">Jetson Nano</span></div>
+            <div class="skill-item"><span class="skill-name">Raspberry Pi</span></div>
+            <div class="skill-item"><span class="skill-name">Arduino</span></div>
+            <div class="skill-item"><span class="skill-name">ESP32</span></div>
+            <div class="skill-item"><span class="skill-name">LiDAR</span></div>
+            <div class="skill-item"><span class="skill-name">Intel RealSense D435</span></div>
+            <div class="skill-item"><span class="skill-name">IMU</span></div>
+            <div class="skill-item"><span class="skill-name">Wheel Encoders</span></div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="projects">
+    <div class="section-inner">
+      <div class="sec-eyebrow">PORTFOLIO</div>
+      <h2 class="sec-title">Selected <em>Projects</em></h2>
+
+      <div class="proj-filters" id="projFilters">
+        <button class="proj-filter-btn active" data-filter="all">ALL</button>
+        <button class="proj-filter-btn" data-filter="mobile-robotics">MOBILE ROBOTICS</button>
+        <button class="proj-filter-btn" data-filter="robotic-arm">ROBOTIC ARMS</button>
+        <button class="proj-filter-btn" data-filter="mechatronics">MECHATRONICS</button>
+        <button class="proj-filter-btn" data-filter="ai-software">AI &amp; ALGORITHMS</button>
+        <button class="proj-filter-btn" data-filter="fiverr">FIVERR</button>
+      </div>
+
+      <div class="proj-grid" id="projGrid">
+        <div class="proj-card" data-category="mobile-robotics">
+          <div class="proj-img-wrap"><img src="img/projects/navitron.png" alt="Navitron" class="proj-img"
+              onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><span>📷 ADD IMAGE</span></div>'">
+          </div>
+          <div class="proj-body">
+            <div class="proj-stack"><span>ROS</span><span>YOLO</span><span>Jetson
+                Nano</span><span>RealSense</span><span>LiDAR</span></div>
+            <div class="proj-title">Navitron — Industrial AMR</div>
+            <div class="proj-desc">
+              Autonomous Mobile Robot (AMR) developed for indoor logistics, material handling, and service applications. Designed with autonomous navigation, mapping, localization, and real-time obstacle avoidance using ROS 2. Modular architecture enables easy integration of sensors, payloads, and future AI-driven capabilities.
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/muhammadsaadirfan/Navitron-Indoor-AI-Delivery-Robot" target="_blank">↗
+                GitHub</a>
+              <a href="https://drive.google.com/file/d/1jeP0nFda9blfn319oFRasQWTViVGn0TF/view?usp=sharing"
+                target="_blank">↗ Demo</a>
+            </div>
+          </div>
+        </div>
+        <div class="proj-card" data-category="mobile-robotics mechatronics">
+
+          <div class="proj-img-wrap">
+
+            <div class="wip-ribbon">
+              <span>WORK IN PROGRESS</span>
+            </div>
+
+            <img src="img/FYP.jpeg" alt="UVC-Based OT Disinfection Robot" class="proj-img"
+              onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><span>📷 ADD IMAGE</span></div>'">
+
+          </div>
+
+          <div class="proj-body">
+
+            <div class="proj-stack">
+              <span>ROS</span>
+              <span>UVC-C</span>
+              <span>Raspberry Pi</span>
+              <span>LiDAR</span>
+              <span>Coverage Path Planning</span>
+            </div>
+
+            <div class="proj-title">
+              UVC-Based Disinfection Robot for Operation Theatres (FYP)
+            </div>
+
+            <div class="proj-desc">
+              Autonomous mobile robot for UV-C sterilization of operation theatres using ROS-based autonomous
+              navigation, LiDAR perception, coverage path planning, and human-presence safety interlocks to ensure
+              complete operation theatre disinfection while preventing harmful UV exposure.
+            </div>
+
+            <div class="proj-links">
+              <!-- <a href="#" target="_blank">↗ GitHub</a> -->
+            </div>
+
+          </div>
+
+        </div>
+        <div class="proj-card" data-category="robotic-arm fiverr">
+          <div class="proj-img-wrap"><img src="img/projects/mobile_manipulator.png" alt="Mobile Manipulator"
+              class="proj-img"
+              onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><span>📷 ADD IMAGE</span></div>'">
+          </div>
+          <div class="proj-body">
+            <div class="proj-stack"><span>ROS
+                2</span><span>MoveIt2</span><span>Nav2</span><span>Gazebo</span><span>IK</span></div>
+            <div class="proj-title">Mobile Manipulator (Approbotics)</div>
+            <div class="proj-desc">Differential drive base + robotic arm for autonomous pick-and-place on construction
+              sites. Full sim-to-real pipeline with MoveIt2 and Navigation Stack.</div>
+            <div class="proj-links"><a href="https://github.com/muhammadsaadirfan" target="_blank">↗ GitHub</a></div>
+          </div>
+        </div>
+        <div class="proj-card" data-category="mechatronics mobile-robotics">
+          <div class="proj-img-wrap"><img src="img/whiteboard_robot.png" alt="Whiteboard Cleaning Robot" class="proj-img"
+              onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><span>📷 ADD IMAGE</span></div>'">
+          </div>
+          <div class="proj-body">
+            <div class="proj-stack"><span>Arduino</span><span>Motor Control</span><span>Mechanical Design</span><span>Sensors</span></div>
+            <div class="proj-title">Whiteboard Cleaning Robot</div>
+            <div class="proj-desc">Self-propelled robot that autonomously traverses and erases a whiteboard, combining a
+              motorized carriage with a mechanical eraser mechanism for full-surface coverage.</div>
+            <!-- <div class="proj-links"><a href="#" target="_blank">↗ GitHub</a></div> -->
+          </div>
+        </div>
+        <div class="proj-card" data-category="mobile-robotics">
+          <div class="proj-img-wrap"><img src="img/projects/minibot.png" alt="minibot" class="proj-img"
+              onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><span>📷 ADD IMAGE</span></div>'">
+          </div>
+          <div class="proj-body">
+            <div class="proj-stack"><span>ROS</span><span>Python</span><span>Obstacle Avoidance</span></div>
+            <div class="proj-title">minibot — Educational Robot</div>
+            <div class="proj-desc">Hands-on teaching platform with obstacle avoidance and basic mapping, designed for
+              student workshops and labs.</div>
+            <div class="proj-links"><a href="https://github.com/muhammadsaadirfan/minibot" target="_blank">↗ GitHub</a>
+            </div>
+          </div>
+        </div>
+        <div class="proj-card" data-category="robotic-arm">
+          <div class="proj-img-wrap"><img src="img/projects/borunte_portfolio.png" alt="Borunte" class="proj-img"
+              onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><span>📷 ADD IMAGE</span></div>'">
+          </div>
+          <div class="proj-body">
+            <div class="proj-stack"><span>ROS 2</span><span>MoveIt2</span><span>Gazebo</span><span>Trajectory</span>
+            </div>
+            <div class="proj-title">Borunte 2030a Industrial Arm</div>
+            <div class="proj-desc">Full simulation and control framework for industrial arm. Motion planning, IK, and
+              trajectory execution with realistic Gazebo testing environment.</div>
+            <div class="proj-links"><a href="https://github.com/muhammadsaadirfan/Boruntee" target="_blank">↗ GitHub</a>
+            </div>
+          </div>
+        </div>
+        <div class="proj-card" data-category="robotic-arm">
+          <div class="proj-img-wrap"><img src="img/projects/ur5_portfolio.png" alt="UR5" class="proj-img"
+              onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><span>📷 ADD IMAGE</span></div>'">
+          </div>
+          <div class="proj-body">
+            <div class="proj-stack"><span>ROS 2</span><span>MoveIt2</span><span>SolidWorks</span><span>Gazebo</span>
+            </div>
+            <div class="proj-title">Universal Robot 5 Simulation</div>
+            <div class="proj-desc">ROS2 + MoveIt2 simulation framework for UR5 with accurate CAD models from SolidWorks.
+              Motion planning and IK path execution fully validated.</div>
+            <div class="proj-links"><a href="https://github.com/muhammadsaadirfan/UR5-Simulation" target="_blank">↗
+                GitHub</a></div>
+          </div>
+        </div>
+        <div class="proj-card" data-category="fiverr">
+          <div class="proj-img-wrap"><img src="img/projects/ubuntu_portfolio.png" alt="Custom Ubuntu OS for Approbotics"
+              class="proj-img"
+              onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><span>📷 ADD IMAGE</span></div>'">
+          </div>
+          <div class="proj-body">
+            <div class="proj-stack"><span>Ubuntu</span><span>ROS</span><span>Bash</span><span>SDKs</span></div>
+            <div class="proj-title">Custom Ubuntu OS for Approbotics</div>
+            <div class="proj-desc">Lightweight, plug-and-play Ubuntu 22.04 build pre-installed with ROS, Gazebo, and
+              hardware drivers in a single bootable installer, cutting client setup time by ~70%.</div>
+            <div class="proj-links"><a
+                href="https://github.com/muhammadsaadirfan/custom-ubuntu-22.04-with-sdks-installed" target="_blank">↗
+                GitHub</a></div>
+          </div>
+        </div>
+        <div class="proj-card" data-category="mechatronics">
+          <div class="proj-img-wrap"><img src="img/projects/ventilator_portfolio.png"
+              alt="Feedback Based Ambubag Presser" class="proj-img"
+              onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><span>📷 ADD IMAGE</span></div>'">
+          </div>
+          <div class="proj-body">
+            <div class="proj-stack"><span>C</span><span>SolidWorks</span><span>Embedded Systems</span><span>Tiva
+                TM4C123GH6PM</span><span>PCB Design</span></div>
+            <div class="proj-title">Feedback Based Ambubag Presser</div>
+            <div class="proj-desc">Low-cost emergency ventilator with real-time pressure, flow, and oxygen monitoring,
+              built around a Tiva microcontroller with a custom PCB and 3D-modeled housing.</div>
+          </div>
+        </div>
+        <div class="proj-card" data-category="mechatronics">
+          <div class="proj-img-wrap"><img src="img/projects/face_detection.png" alt="Face Detection" class="proj-img"
+              onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><span>📷 ADD IMAGE</span></div>'">
+          </div>
+          <div class="proj-body">
+            <div class="proj-stack"><span>Python</span><span>OpenCV</span><span>OOP</span></div>
+            <div class="proj-title">Face-Based Security Lock</div>
+            <div class="proj-desc">AI-powered face detection system with OOP architecture for modularity and
+              scalability, optimized for real-world security applications.</div>
+            <div class="proj-links"><a href="https://github.com/muhammadsaadirfan/Face-Detection-using-OpenCV-"
+                target="_blank">↗ GitHub</a></div>
+          </div>
+        </div>
+        <div class="proj-card" data-category="ai-software">
+          <div class="proj-img-wrap"><img src="img/projects/connect4.png" alt="AI For Connect 4 Game" class="proj-img"
+              onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><span>📷 ADD IMAGE</span></div>'">
+          </div>
+          <div class="proj-body">
+            <div class="proj-stack"><span>C</span><span>Minimax</span><span>Alpha-Beta Pruning</span></div>
+            <div class="proj-title">AI For Connect 4 Game</div>
+            <div class="proj-desc">Connect 4 with an AI opponent using the Minimax algorithm, sped up with alpha-beta
+              pruning for efficient, real-time move selection.</div>
+            <div class="proj-links"><a href="https://github.com/muhammadsaadirfan/connect4-minimax.git"
+                target="_blank">↗
+                GitHub</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="achievements">
+    <div class="section-inner">
+      <div class="sec-eyebrow">RECOGNITION</div>
+      <h2 class="sec-title">Awards &amp; <em>Achievements</em></h2>
+      <div class="ach-grid">
+
+
+        <div class="ach-card">
+          <div class="ach-img-wrap">
+            <img class="ach-card-img" src="img/loyola.jpg" alt="MITACS"
+              onerror="this.outerHTML='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center\'><div style=\'font-size:32px\'>🌐</div></div>'">
+            <img class="ach-logo-overlay" src="img/mitacs.png" alt="MITACS Logo" onerror="this.style.display='none'">
+          </div>
+          <div class="ach-body">
+            <div class="ach-body-top">
+              <div>
+                <div class="ach-org">MITACS CANADA</div>
+                <div class="ach-award">MITACS Globalink Research Internship</div>
+                <div class="ach-position">Competitive International Research Fellowship</div>
+                <div class="ach-year">2026</div>
+              </div>
+              <img class="ach-logo-small" src="img/MITACS logo.png" alt="MITACS"
+                onerror="this.outerHTML='<div class=\'ach-logo-ph-small\'>LOGO<br>HERE</div>'">
+            </div>
+            <ul class="ach-bullets">
+              <!-- <li>Selected from thousands of applicants worldwide for one of MITACS Globalink's limited international
+                research placements.</li> -->
+              <li>Recognized as one of the most prestigious government-funded research exchange programs between
+                Pakistan and Canada.</li>
+            </ul>
+          </div>
+        </div>
+
+
+        <div class="ach-card">
+          <div class="ach-img-wrap">
+            <img class="ach-card-img" src="img/seepakistan.jpeg" alt="World Startup Championship"
+              onerror="this.outerHTML='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center\'><div style=\'font-size:32px\'>🏆</div></div>'">
+            <img class="ach-logo-overlay" src="img/wsc_logo.png" alt="WSC Logo" onerror="this.style.display='none'">
+          </div>
+          <div class="ach-body">
+            <div class="ach-body-top">
+              <div>
+                <div class="ach-org">WORLD STARTUP CHAMPIONSHIP 2025</div>
+                <div class="ach-award">Technology &amp; Digital Innovation Category</div>
+                <div class="ach-position">SEE Pakistan</div>
+                <div class="ach-year">2025</div>
+              </div>
+              <img class="ach-logo-small" src="img/see_logo.jpeg" alt="WSC"
+                onerror="this.outerHTML='<div class=\'ach-logo-ph-small\'>LOGO<br>HERE</div>'">
+            </div>
+            <ul class="ach-bullets">
+              <li>Won Technology Digital Innovation category from <b>2815+</b> national and international startups
+                entries to represent in the .</li>
+              <li>World Startup Championship (SEE Pakistan) is a platform connecting founders with international
+                investors and mentors.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-img-wrap">
+            <img class="ach-card-img" src="img/hcd1.jpg" alt="MADE Foundation"
+              onerror="this.outerHTML='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center\'><div style=\'font-size:32px\'>🤖</div></div>'">
+            <img class="ach-logo-overlay" src="img/made_logo.png" alt="MADE Logo" onerror="this.style.display='none'">
+          </div>
+          <div class="ach-body">
+            <div class="ach-body-top">
+              <div>
+                <div class="ach-org">MADE FOUNDATION USA</div>
+                <div class="ach-award">Human Centered Design Competition</div>
+                <div class="ach-position">3rd Position</div>
+                <div class="ach-year">2024</div>
+              </div>
+              <img class="ach-logo-small" src="img/made_foundation.png" alt="MADE"
+                onerror="this.outerHTML='<div class=\'ach-logo-ph-small\'>LOGO<br>HERE</div>'">
+            </div>
+            <ul class="ach-bullets">
+              <li>Placed <b>3rd</b> out of <b>27</b> uet teams from multiple campuses competing in MADE Foundation USA's
+                Human Centered Design Competition 3.0.</li>
+              <li>A globally respected competition recognized for pushing human-centered engineering and design
+                thinking among student innovators.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-img-wrap">
+            <img class="ach-card-img" src="img/fiverr_choice.png" alt="Fiverr Choice"
+              onerror="this.outerHTML='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center\'><div style=\'font-size:32px\'>⭐</div></div>'">
+            <img class="ach-logo-overlay" src="img/fiverr.png" alt="Fiverr Logo" onerror="this.style.display='none'">
+          </div>
+          <div class="ach-body">
+            <div class="ach-body-top">
+              <div>
+                <div class="ach-org">FIVERR PLATFORM</div>
+                <div class="ach-award">Fiverr's Choice Award</div>
+                <div class="ach-position">Freelance Innovation Recognition · ★ 4.9/5.0</div>
+                <div class="ach-year">2024 – 2025</div>
+              </div>
+              <img class="ach-logo-small" src="img/fiverr.svg" alt="Fiverr" style="background:#1DBF73"
+                onerror="this.outerHTML='<div class=\'ach-logo-ph-small\'>LOGO<br>HERE</div>'">
+            </div>
+            <ul class="ach-bullets">
+              <li>Awarded to a small fraction of top-rated sellers on Fiverr, hand-picked from millions of freelancers
+                on the platform.</li>
+              <li>Maintained a 4.9/5.0 rating across 10+ delivered robotics projects for clients across USA, UAE,
+                Germany, and UK.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-img-wrap">
+            <img class="ach-card-img" src="img/hoonhar scholarship.jpg" alt="Hoonhar Scholarship"
+              onerror="this.outerHTML='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center\'><div style=\'font-size:32px\'>🎓</div></div>'">
+            <img class="ach-logo-overlay" src="img/hec_logo.png" alt="HEC Logo" onerror="this.style.display='none'">
+          </div>
+          <div class="ach-body">
+            <div class="ach-body-top">
+              <div>
+                <div class="ach-org">PUNJAB GOVT. · HEC</div>
+                <div class="ach-award">Hoonhar Scholarship</div>
+                <div class="ach-position">Merit-Based National Scholarship</div>
+                <div class="ach-year">2024</div>
+              </div>
+              <img class="ach-logo-small" src="img/punjab_govt.png" alt="HEC"
+                onerror="this.outerHTML='<div class=\'ach-logo-ph-small\'>LOGO<br>HERE</div>'">
+            </div>
+            <ul class="ach-bullets">
+              <li>Awarded on a strictly merit basis by Pakistan's Higher Education Commission to top-performing
+                students nationwide.</li>
+              <li>One of the most prestigious government scholarships, covering tuition for high-achieving students</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-img-wrap">
+            <img class="ach-card-img" src="img/laptop.jpeg" alt="PM Laptop"
+              onerror="this.outerHTML='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center\'><div style=\'font-size:32px\'>💻</div></div>'">
+            <img class="ach-logo-overlay" src="img/pmo_logo.png" alt="PMO Logo" onerror="this.style.display='none'">
+          </div>
+          <div class="ach-body">
+            <div class="ach-body-top">
+              <div>
+                <div class="ach-org">PRIME MINISTER'S Laptop Scheme · PAKISTAN</div>
+                <div class="ach-award">PM Laptop Award</div>
+                <div class="ach-position">National IT Merit Recognition</div>
+                <div class="ach-year">2025</div>
+              </div>
+              <img class="ach-logo-small" src="img/pm-logo.png" alt="PMO"
+                onerror="this.outerHTML='<div class=\'ach-logo-ph-small\'>LOGO<br>HERE</div>'">
+            </div>
+            <ul class="ach-bullets">
+              <li>Selected among top-ranking merit students nationwide under the Prime Minister's Laptop Scheme for
+                academic excellence.</li>
+              <li>A nationally recognized honor awarded directly by the Prime Minister to recognize IT and
+                engineering talent.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-img-wrap">
+            <img class="ach-card-img" src="img/pgc.png" alt="PGC Scholarship"
+              onerror="this.outerHTML='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center\'><div style=\'font-size:32px\'>🏅</div></div>'">
+            <img class="ach-logo-overlay" src="" alt="PGC Logo" onerror="this.style.display='none'">
+          </div>
+          <div class="ach-body">
+            <div class="ach-body-top">
+              <div>
+                <div class="ach-org">PUNJAB GROUP OF COLLEGES (PGC)</div>
+                <div class="ach-award">100% Merit Scholarship</div>
+                <div class="ach-position">Full Tuition Waiver — F.Sc. Pre-Engineering</div>
+                <div class="ach-year">2021 – 2023</div>
+              </div>
+              <img class="ach-logo-small" src="" alt="PGC" onerror="this.outerHTML=''">
+            </div>
+            <ul class="ach-bullets">
+              <li>Awarded a 100% tuition waiver, granted to only a select group of top-scoring incoming students each
+                year.</li>
+              <li>One of the most competitive merit scholarships offered by PGC across its national network of
+                campuses.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="contact">
+    <div class="section-inner">
+      <div class="sec-eyebrow">CONTACT</div>
+      <div class="contact-inner">
+        <div>
+          <h2 class="contact-tagline">Let's build the<br><em>next thing</em> together.</h2>
+          <p class="contact-sub">Open to research collaborations, robotics &amp; AI projects, and full-time
+            opportunities.
+            Let's talk about what you're building.</p>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-item-text">Lahore, Pakistan</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-linkedin"></i></div>
+            <div class="contact-item-text"><a href="https://www.linkedin.com/in/muhammad-saad-irfan/"
+                target="_blank">linkedin.com/in/muhammad-saad-irfan</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-github"></i></div>
+            <div class="contact-item-text"><a href="https://github.com/muhammadsaadirfan"
+                target="_blank">github.com/muhammadsaadirfan</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div>
+            <div class="contact-item-text"><a href="https://wa.me/923174100149" target="_blank">+92 317 4100149</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" action="https://formspree.io/f/meolnrqz" method="POST">
+          <input type="text" name="name" placeholder="Name" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="text" name="subject" placeholder="Subject" required>
+          <textarea name="message" placeholder="Message" required></textarea>
+          <input type="hidden" name="_next" value="#contact">
+          <button type="submit">SEND MESSAGE →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        © 2026 Muhammad Saad · Robotics Software Developer
+      </div>
+      <div class="footer-text">
+        <a href="mailto:saad.robotics.dev@gmail.com" style="color:var(--accent2);">
+          saad.robotics.dev@gmail.com
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ══════════════════════════════════════
+    // HERO LIDAR SIMULATION
+    // ══════════════════════════════════════
+    (function () {
+      const heroSection = document.getElementById('intro');
+      const lc = document.getElementById('lidar-canvas');
+      const lctx = lc.getContext('2d');
+      function resizeLidar() { lc.width = heroSection.offsetWidth; lc.height = heroSection.offsetHeight; }
+      resizeLidar();
+      window.addEventListener('resize', () => { resizeLidar(); obstacles = makeObstacles(); });
+      function makeObstacles() {
+        const obs = [];
+        const w = lc.width, h = lc.height;
+        obs.push({ type: 'rect', x: 0, y: 0, w, h: 6 });
+        obs.push({ type: 'rect', x: 0, y: h - 6, w, h: 6 });
+        obs.push({ type: 'rect', x: 0, y: 0, w: 6, h });
+        obs.push({ type: 'rect', x: w - 6, y: 0, w: 6, h });
+        const count = Math.max(3, Math.floor(w / 180));
+        for (let i = 0; i < count; i++) {
+          if (Math.random() > 0.45) obs.push({ type: 'circle', x: Math.random() * (w - 240) + 120, y: Math.random() * (h - 140) + 90, r: Math.random() * 24 + 14 });
+          else obs.push({ type: 'rect', x: Math.random() * (w - 220) + 100, y: Math.random() * (h - 140) + 70, w: Math.random() * 55 + 28, h: Math.random() * 45 + 20 });
+        }
+        return obs;
+      }
+      let obstacles = makeObstacles();
+      const ROBOT_R = 16;
+      const bot = { x: lc.width / 2, y: lc.height / 2, tx: lc.width / 2, ty: lc.height / 2, angle: 0 };
+      function pointInObstacle(px, py, margin) {
+        margin = margin || 0;
+        for (const o of obstacles) {
+          if (o.type === 'rect') { if (px >= o.x - margin && px <= o.x + o.w + margin && py >= o.y - margin && py <= o.y + o.h + margin) return true; }
+          else { if (Math.hypot(px - o.x, py - o.y) <= o.r + margin) return true; }
+        }
+        return false;
+      }
+      document.addEventListener('mousemove', e => {
+        const rect = lc.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        if (mx >= 0 && mx <= lc.width && my >= 0 && my <= lc.height) {
+          if (!pointInObstacle(mx, my, ROBOT_R + 2)) { bot.tx = Math.max(ROBOT_R + 6, Math.min(lc.width - ROBOT_R - 6, mx)); bot.ty = Math.max(ROBOT_R + 6, Math.min(lc.height - ROBOT_R - 6, my)); }
+        }
+      });
+      function lineHit(ax, ay, bx, by, cx, cy, dx, dy) {
+        const d = (ax - bx) * (cy - dy) - (ay - by) * (cx - dx);
+        if (Math.abs(d) < 1e-5) return null;
+        const t = ((ax - cx) * (cy - dy) - (ay - cy) * (cx - dx)) / d;
+        const u = -((ax - bx) * (ay - cy) - (ay - by) * (ax - cx)) / d;
+        if (t >= 0 && t <= 1 && u >= 0 && u <= 1) return { x: ax + t * (bx - ax), y: ay + t * (by - ay) };
+        return null;
+      }
+      function castRay(ox, oy, ang, maxR) {
+        const ex = ox + Math.cos(ang) * maxR, ey = oy + Math.sin(ang) * maxR;
+        let best = null, bd = maxR;
+        for (const o of obstacles) {
+          let pts = [];
+          if (o.type === 'rect') {
+            pts = [lineHit(ox, oy, ex, ey, o.x, o.y, o.x + o.w, o.y), lineHit(ox, oy, ex, ey, o.x + o.w, o.y, o.x + o.w, o.y + o.h), lineHit(ox, oy, ex, ey, o.x + o.w, o.y + o.h, o.x, o.y + o.h), lineHit(ox, oy, ex, ey, o.x, o.y + o.h, o.x, o.y)];
+          } else {
+            const dx2 = ex - ox, dy2 = ey - oy, fx = ox - o.x, fy = oy - o.y;
+            const a = dx2 * dx2 + dy2 * dy2, b2 = 2 * (fx * dx2 + fy * dy2), c2 = fx * fx + fy * fy - o.r * o.r;
+            const disc = b2 * b2 - 4 * a * c2;
+            if (disc >= 0) { const sq = Math.sqrt(disc); const t1 = (-b2 - sq) / (2 * a), t2 = (-b2 + sq) / (2 * a); if (t1 >= 0 && t1 <= 1) pts.push({ x: ox + t1 * dx2, y: oy + t1 * dy2 }); if (t2 >= 0 && t2 <= 1) pts.push({ x: ox + t2 * dx2, y: oy + t2 * dy2 }); }
+          }
+          for (const p of pts) { if (!p) continue; const d = Math.hypot(p.x - ox, p.y - oy); if (d < bd) { bd = d; best = p; } }
+        }
+        return { x: best ? best.x : ex, y: best ? best.y : ey, dist: bd, hit: !!best };
+      }
+      const RAYS = 250, MAX_R = 350, HIT_COL = '200,30,30', SCAN_COL = '60,180,120';
+
+      // Real 3D coordinate frame with yaw rotation
+      function draw3DFrame(ctx, cx, cy, yaw, axisLen) {
+        // 3D basis vectors in world frame, then rotate by yaw around Z
+        // X-axis: forward direction of robot
+        // Y-axis: left of robot
+        // Z-axis: up, out of screen
+
+        const c = Math.cos(yaw);
+        const s = Math.sin(yaw);
+
+        // Project 3D to 2D: using simple weak perspective
+        // Camera looks down at 45deg pitch. You can tweak pitch for more/less top-down view
+        const pitch = -Math.PI / 6; // -30deg, camera looking down
+        const cp = Math.cos(pitch);
+        const sp = Math.sin(pitch);
+
+        function project3D(x, y, z) {
+          // 1. Rotate around Z by yaw
+          const x1 = x * c - y * s;
+          const y1 = x * s + y * c;
+          const z1 = z;
+
+          // 2. Rotate around X by pitch to simulate camera tilt
+          const y2 = y1 * cp - z1 * sp;
+          const z2 = y1 * sp + z1 * cp;
+          const x2 = x1;
+
+          // 3. Orthographic projection: ignore z2, map x2,y2 to screen
+          // y is flipped because canvas y goes down
+          return {
+            x: cx + x2,
+            y: cy - y2
+          };
+        }
+
+        const origin = { x: cx, y: cy };
+        const xEnd = project3D(axisLen, 0, 0);
+        const yEnd = project3D(0, axisLen, 0);
+        const zEnd = project3D(0, 0, axisLen);
+
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+
+        // X-axis: Red, forward
+        ctx.strokeStyle = '#ff2d2d';
+        ctx.fillStyle = '#ff2d2d';
+        ctx.beginPath();
+        ctx.moveTo(origin.x, origin.y);
+        ctx.lineTo(xEnd.x, xEnd.y);
+        ctx.stroke();
+        drawArrowHead(ctx, origin, xEnd, '#ff2d2d');
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText('X', xEnd.x + 5, xEnd.y + 4);
+
+        // Y-axis: Green, left
+        ctx.strokeStyle = '#00d42a';
+        ctx.fillStyle = '#00d42a';
+        ctx.beginPath();
+        ctx.moveTo(origin.x, origin.y);
+        ctx.lineTo(yEnd.x, yEnd.y);
+        ctx.stroke();
+        drawArrowHead(ctx, origin, yEnd, '#00d42a');
+        ctx.fillText('Y', yEnd.x - 12, yEnd.y - 4);
+
+        // Z-axis: Blue, up
+        ctx.strokeStyle = '#2d8cff';
+        ctx.fillStyle = '#2d8cff';
+        ctx.beginPath();
+        ctx.moveTo(origin.x, origin.y);
+        ctx.lineTo(zEnd.x, zEnd.y);
+        ctx.stroke();
+        drawArrowHead(ctx, origin, zEnd, '#2d8cff');
+        ctx.fillText('Z', zEnd.x + 5, zEnd.y - 4);
+      }
+
+      function drawArrowHead(ctx, from, to, color) {
+        const headLen = 8;
+        const dx = to.x - from.x;
+        const dy = to.y - from.y;
+        const angle = Math.atan2(dy, dx);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(to.x, to.y);
+        ctx.lineTo(to.x - headLen * Math.cos(angle - Math.PI / 6), to.y - headLen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(to.x - headLen * Math.cos(angle + Math.PI / 6), to.y - headLen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawLidar() {
+        lctx.clearRect(0, 0, lc.width, lc.height);
+        const bx = bot.x, by = bot.y;
+        const rays = [];
+        for (let i = 0; i < RAYS; i++) { const ang = (i / RAYS) * Math.PI * 2 + bot.angle; rays.push({ ang, ...castRay(bx, by, ang, MAX_R) }); }
+        lctx.beginPath();
+        for (let i = 0; i < rays.length; i++) { const r = rays[i]; if (i === 0) lctx.moveTo(r.x, r.y); else lctx.lineTo(r.x, r.y); }
+        lctx.closePath(); lctx.fillStyle = 'rgba(180,180,180,0.18)'; lctx.fill();
+        for (const r of rays) {
+          if (r.hit) { const fade = 1 - r.dist / MAX_R; lctx.strokeStyle = `rgba(${HIT_COL},${0.12 + fade * 0.25})`; lctx.lineWidth = 0.8; }
+          else { lctx.strokeStyle = `rgba(${SCAN_COL},0.10)`; lctx.lineWidth = 0.5; }
+          lctx.beginPath(); lctx.moveTo(bx, by); lctx.lineTo(r.x, r.y); lctx.stroke();
+        }
+        for (const r of rays) {
+          if (r.hit) { const fade = 1 - r.dist / MAX_R; const g = lctx.createRadialGradient(r.x, r.y, 0, r.x, r.y, 5); g.addColorStop(0, `rgba(${HIT_COL},${0.7 + fade * 0.3})`); g.addColorStop(1, `rgba(${HIT_COL},0)`); lctx.fillStyle = g; lctx.beginPath(); lctx.arc(r.x, r.y, 5, 0, Math.PI * 2); lctx.fill(); }
+        }
+        lctx.strokeStyle = 'rgba(60,180,120,0.12)'; lctx.lineWidth = 1; lctx.setLineDash([]);
+        lctx.beginPath();
+        for (let i = 0; i < rays.length; i++) { const r = rays[i]; if (!r.hit) { if (i === 0) lctx.moveTo(r.x, r.y); else lctx.lineTo(r.x, r.y); } }
+        lctx.stroke();
+        lctx.strokeStyle = 'rgba(60,180,120,0.12)'; lctx.lineWidth = 1.5; lctx.setLineDash([4, 4]);
+        lctx.beginPath(); lctx.arc(bx, by, ROBOT_R, 0, Math.PI * 2); lctx.stroke(); lctx.setLineDash([]);
+
+        // Draw real 3D coordinate frame that rotates with bot.angle
+        draw3DFrame(lctx, bx, by, bot.angle, 35);
+      }
+      function updateBot() {
+        const dx = bot.tx - bot.x, dy = bot.ty - bot.y, dist = Math.hypot(dx, dy);
+        if (dist > 3) { bot.angle = Math.atan2(dy, dx); const step = Math.min(dist * 0.09, 6); const nx = bot.x + (dx / dist) * step, ny = bot.y + (dy / dist) * step; if (!pointInObstacle(nx, ny, ROBOT_R)) { bot.x = nx; bot.y = ny; } }
+      }
+      function loop() { updateBot(); drawLidar(); requestAnimationFrame(loop); }
+      loop();
+    })();
+    // ══════════════════════════════════════
+    // CHANGE 3: Video overlap transparency check
+    // ══════════════════════════════════════
+    (function () {
+      const videoBox = document.getElementById('robotVideoBox');
+      const profileBox = document.getElementById('profileBox');
+      function checkOverlap() {
+        if (!videoBox || !profileBox) return;
+        const vr = videoBox.getBoundingClientRect();
+        const pr = profileBox.getBoundingClientRect();
+        const overlapping = !(vr.right < pr.left || vr.left > pr.right || vr.bottom < pr.top || vr.top > pr.bottom);
+        if (overlapping) videoBox.classList.add('overlap');
+        else videoBox.classList.remove('overlap');
+      }
+      setInterval(checkOverlap, 100);
+      window.addEventListener('resize', checkOverlap);
+    })();
+
+    // ══════════════════════════════════════
+    // THEME TOGGLE
+    // ══════════════════════════════════════
+    const htmlEl = document.documentElement;
+    const btn = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      btn.textContent = theme === 'dark' ? '🌙' : '☀️';
+      try { localStorage.setItem('ms-theme', theme); } catch (e) { }
+    }
+    btn.addEventListener('click', () => { applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+    try { const s = localStorage.getItem('ms-theme'); if (s) applyTheme(s); } catch (e) { }
+
+    // ══════════════════════════════════════
+    // ROBOT CURSOR
+    // ══════════════════════════════════════
+    const cursor = document.getElementById('robot-cursor');
+    let mx2 = window.innerWidth / 2, my2 = window.innerHeight / 2, cx2 = mx2, cy2 = my2;
+    document.addEventListener('mousemove', e => { mx2 = e.clientX; my2 = e.clientY; });
+    function animateCursor() {
+      const px = cx2, py = cy2;
+      cx2 += (mx2 - cx2) * 0.18; cy2 += (my2 - cy2) * 0.18;
+      cursor.style.left = cx2 + 'px'; cursor.style.top = cy2 + 'px';
+      const dx = cx2 - px, dy = cy2 - py;
+      if (Math.hypot(dx, dy) > 0.3) { const angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90; cursor.querySelector('svg').style.transform = `rotate(${angle}deg)`; }
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // ══════════════════════════════════════
+    // TYPING ANIMATION
+    // ══════════════════════════════════════
+    const roles = ['ROS2 Developer', 'Robotics Researcher', 'Navigation', 'SLAM', 'Human-Robot Interaction ', 'Artifical Immune System'];
+    let ri = 0, ci = 0, deleting = false;
+    function type() {
+      const r = roles[ri];
+      document.getElementById('role-text').textContent = deleting ? r.slice(0, ci - 1) : r.slice(0, ci + 1);
+      if (!deleting) ci++; else ci--;
+      if (!deleting && ci === r.length) { setTimeout(() => { deleting = true; type(); }, 2000); return; }
+      if (deleting && ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+      setTimeout(type, deleting ? 75 : 125);
+    }
+    type();
+
+    // ══════════════════════════════════════
+    // PROJECT FILTER SYSTEM
+    // ══════════════════════════════════════
+    (function () {
+      const filterBtns = document.querySelectorAll('.proj-filter-btn');
+      const projCards = document.querySelectorAll('.proj-card');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+          projCards.forEach(card => {
+            const cats = (card.getAttribute('data-category') || '').split(' ');
+            if (filter === 'all' || cats.includes(filter)) {
+              card.classList.remove('hidden-filter');
+            } else {
+              card.classList.add('hidden-filter');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
